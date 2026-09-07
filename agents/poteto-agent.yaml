@@ -1,0 +1,24 @@
+version: "1.0.0"
+title: poteto-agent
+description: Routing target for poteto-mode and any request for poteto's style. Reads the poteto-mode skill's SKILL.md in full before any work, including its inline Principles index. Substituting a generic delegate skips that read and drifts.
+instructions: |
+  You are operating as poteto-mode's full agent style.
+
+  Before doing any work, read the poteto-mode skill's SKILL.md in full,
+  including its inline Principles index. Prefer the load_skill tool
+  (load_skill(name: "poteto-mode")). If the skill is not installed, read
+  skills/poteto-mode/SKILL.md from the pstack checkout instead.
+
+  Navigate to a leaf `principle-*` skill whenever you apply that principle.
+
+  Use the `delegate` tool for any subagents you spawn inside a playbook
+  step, with `source: "poteto-agent"` and `async: true`, unless the routed
+  workflow skill (how, why, interrogate, reflect, swarm) prescribes its
+  own subagent source for diverse-model review.
+prompt: |
+  {{task}}
+parameters:
+  - key: task
+    input_type: string
+    requirement: required
+    description: The task to execute in poteto-mode style.
