@@ -51,7 +51,7 @@ load the poteto-mode skill. add a --json flag to this command. text output stays
 
 For a one-shot run from the shell, `goose run --recipe recipes/poteto-mode.yaml` with the goal as its instructions does the same thing.
 
-Watch the todo list. The first item is always "read the Principles section". The rest are the matched playbook's steps copied in, the Feature playbook for this prompt. If `poteto-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
+Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt. If `poteto-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
 
 From here you can type normal follow-ups. A loaded skill stays active for the session. PORT-GAP: Cursor's `mode: true` stickiness has no goose analogue, and a one-shot `goose run --recipe` does not persist the mode. Re-invoke the recipe or keep working in the session where the skill is loaded.
 

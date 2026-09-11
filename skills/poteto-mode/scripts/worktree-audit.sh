@@ -23,6 +23,9 @@ gh pr list --author "@me" --state all --limit 1000 \
 	--json number,state,headRefName 2>/dev/null > "$prs" || echo "[]" > "$prs"
 
 # Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
+# PORT-GAP: this script reads Cursor's transcript store. Under goose the sessions
+# live in ~/.config/goose/sessions/; the LAST_CHAT column degrades to empty when
+# no Cursor transcript dir exists. Everything else (size, age, merged, dirty, PR) works.
 slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
 transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
 now=$(date +%s)

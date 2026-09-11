@@ -1,6 +1,6 @@
 # Porting guide: Cursor pstack -> goose
 
-Upstream: <https://github.com/cursor/plugins/tree/main/pstack> at commit `93b00b89ef425a9c1bac0d0b317dfc49c930ac99` (plugin version 0.14.8).
+Upstream: <https://github.com/cursor/plugins/tree/main/pstack> at commit `f5bdd68` (plugin version 0.15.2, synced 2026-09-11; previously `93b00b89ef425a9c1bac0d0b317dfc49c930ac99` / 0.14.8). Sync notes: two new principle leaves (`principle-attack-the-premise`, `principle-test-behavior-not-implementation`, 23 total, 47 skills total); upstream removed `how`'s critique mode and its references (`critic-prompt.md`, `critique-rubric.md`) plus the `how critics` role — dropped here too; upstream added `disable-model-invocation: true` to skill frontmatter, stripped here per the name+description-only convention.
 
 This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs/`, `assets/`) so future upstream diffs stay easy to apply, and adds goose-specific entry points (`recipes/`, `hints/`).
 
