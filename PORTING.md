@@ -35,10 +35,10 @@ This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs
 
 | Area | Status | Notes |
 |---|---|---|
-| `skills/poteto-mode/` (mode + 22 playbooks) | ported | Core entry point, adapted to `delegate` and role-model config. |
+| `skills/poteto-mode/` (mode + 23 playbooks) | ported | Core entry point, adapted to `delegate` and role-model config. |
 | Workflow skills (`how`, `why`, `architect`, `arena`, `swarm`, `interrogate`, `reflect`) | ported | Multi-model panels now read role config; default `inherit-parent`. |
 | Support skills (`recall`, `blast-radius`, `bro`, `figure-it-out`, `automate-me`, `make-bot-ui`, `no-comments`, `unslop`, `show-me-your-work`, `tdd`, `teach`, `technical-writing`, `typescript-best-practices`, `create-verification-skill`, `maintain-verification-skill`, `setup-pstack`) | ported | `setup-pstack` writes `~/.config/goose/pstack-models.md` instead of an `.mdc` rule. |
-| `skills/principle-*/` (20 leaf principles) | verbatim | Model-agnostic prose. |
+| `skills/principle-*/` (23 leaf principles) | verbatim | Model-agnostic prose. |
 | `agents/` | ported | `poteto-agent` and `comment-sicko` as goose subrecipes. |
 | `recipes/` | added | goose-native entry points, absent upstream. |
 | `skills/dr-eggbot/` + `recipes/dr-eggbot.yaml` | added | goose-native port of poteto's dr eggbot grokbot template (agent factory); not upstream pstack, ignore on upstream syncs. |
@@ -53,3 +53,14 @@ This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs
 - No per-subagent model entitlement detection. `setup-pstack` asks the user for slugs instead of enumerating them.
 - `cursor-team-kit` (`deslop`, `control-cli`, `control-ui`) has no goose equivalent. Steps that reference it are optional no-ops until ported.
 - Buzz-native `watch-pr` and benny automations are not yet written.
+
+## Syncing upstream
+
+First executed for 0.14.8 → 0.15.2 (commit `b3b4ebf`). The process:
+
+1. Sparse-fetch upstream and diff the pin: `git diff --name-status <pin> origin/main -- pstack/`.
+2. Classify each changed file: if our copy equals upstream at the old pin, overwrite verbatim (`git show origin/main:pstack/<f>`). Otherwise three-way merge with `git merge-file` (ours, base = upstream at old pin, theirs = upstream new). Files upstream deleted get deleted; check nothing references them.
+3. Resolve conflict hunks by base side, then re-apply the adaptations from the mapping table as targeted edits: our side where the text is a goose rewrite (setup-pstack, poteto-mode subagent defaults, transcript paths), their side plus substitutions where upstream rewrote prose (model slugs → `inherit-parent`, `Task` → `delegate`, `/loop` → scheduled runs + `PORT-GAP`).
+4. Sweep for reintroduced Cursor-isms (`subagent_type`, `AskQuestion`, `.cursor/rules`, model slugs, `/loop`, `agent-transcripts`). Only `PORT-GAP` notes, this file, optional cursor-team-kit references, and real on-disk paths may hit.
+5. Validate: `goose recipe validate` on all YAMLs, `goose skills list` from the repo (count should match `ls skills/ | wc -l`), frontmatter keys `name` + `description` only.
+6. Update the pin above and the counts in this file and `README.md`. Commit, push.
