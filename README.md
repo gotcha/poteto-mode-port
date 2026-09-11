@@ -28,7 +28,7 @@ cp hints/pstack-models.md ~/.config/goose/pstack-models.md
 
 goose skills use the same `SKILL.md` format as Cursor, so the skills install as-is. the mode itself runs as a recipe.
 
-working on this repo itself needs no install: the committed `.goose/skills -> ../skills` symlink makes goose discover all 47 skills project-locally the moment you open the repo.
+working on this repo itself needs no install: the committed `.goose/skills -> ../skills` symlink makes goose discover all 48 skills project-locally the moment you open the repo (47 upstream, plus the goose-native [`dr-eggbot`](./skills/dr-eggbot/SKILL.md)).
 
 ## get started
 
@@ -121,6 +121,7 @@ use the interrogate skill to review this pr.
 | [`swarm`](./skills/swarm/SKILL.md) | you want N parallel workers across different slices or races, then one aggregated report. |
 | [`interrogate`](./skills/interrogate/SKILL.md) | you have a diff and want several different models to try to break it, including a strict code-quality lens. |
 | [`automate-me`](./skills/automate-me/SKILL.md) | you want your own `-mode` skill, drafted from how you've actually worked. |
+| [`dr-eggbot`](./skills/dr-eggbot/SKILL.md) | you want a new Buzz agent designed for you: a few preference questions, then an owner-reviewed draft via `buzz agents draft-create`. goose-native port of poteto's grokbot template. |
 | [`make-bot-ui`](./skills/make-bot-ui/SKILL.md) | you want a page or dashboard whose buttons wake a bot over a webhook, including the sender-key handoff and Tailscale. |
 | [`setup-pstack`](./skills/setup-pstack/SKILL.md) | you want to pick which models pstack uses per role. writes a config file goose reads via hints. |
 | [`reflect`](./skills/reflect/SKILL.md) | a long task landed and you want the recipe captured as a skill edit. |

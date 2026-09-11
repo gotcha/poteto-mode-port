@@ -41,6 +41,7 @@ This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs
 | `skills/principle-*/` (20 leaf principles) | verbatim | Model-agnostic prose. |
 | `agents/` | ported | `poteto-agent` and `comment-sicko` as goose subrecipes. |
 | `recipes/` | added | goose-native entry points, absent upstream. |
+| `skills/dr-eggbot/` + `recipes/dr-eggbot.yaml` | added | goose-native port of poteto's dr eggbot grokbot template (agent factory); not upstream pstack, ignore on upstream syncs. |
 | `hints/` | added | `.goosehints` templates, replacing `.cursor/rules`. |
 | `docs/guide/` | ported | Setup/overnight chapters retargeted to goose + Buzz. |
 | `automations/benny/` | reference only | GitHub/App-specific automation; Buzz port tracked as an issue. `PORT-GAP`. |
