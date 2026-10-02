@@ -24,6 +24,10 @@ for d in skills/*/; do ln -sfn "$PWD/$d" ~/.config/goose/skills/"$(basename "$d"
 
 # optional: model-per-role config (run the setup-pstack skill instead if you prefer)
 cp hints/pstack-models.md ~/.config/goose/pstack-models.md
+
+# optional: the subagents (poteto-agent, comment-sicko, the gt team)
+mkdir -p ~/.config/goose/recipes
+cp agents/*.yaml ~/.config/goose/recipes/
 ```
 
 goose skills use the same `SKILL.md` format as Cursor, so the skills install as-is. the mode itself runs as a recipe.
@@ -190,6 +194,21 @@ pstack also ships a subagent that runs my style end to end. spawn it from a pare
 [`poteto-mode`](./skills/poteto-mode/SKILL.md) and `poteto-agent` route through the same wrapper.
 
 pstack also ships [Comment Sicko](./agents/comment-sicko.yaml), a read-only comment reviewer available as `source: "comment-sicko"`. usually invoke it through the [`no-comments`](./skills/no-comments/SKILL.md) skill, not directly.
+
+## the gt team
+
+goose-native, built with the [`dr-eggbot`](./skills/dr-eggbot/SKILL.md) factory from [the complete guide to pstack pt. 2](https://x.com/poteto/status/2097732320606507506) (*the art of supervising someone smarter than you*). six specialists, one job each, mapped to that post's pipeline — plus **gt-leader**, a Buzz agent that runs the team through the `delegate` tool and stays your single interaction point: you talk to gt-leader, gt-leader runs the factory floor and reports progress as phases land.
+
+| subrecipe | one job |
+|---|---|
+| [`gt-sleuth`](./agents/gt-sleuth.yaml) | understand. restates the problem in its own words, then investigates with `how` / `why` / `recall` and answers with cited evidence only. never edits code. |
+| [`gt-scribe`](./agents/gt-scribe.yaml) | specify by working backwards. writes the tutorial or readme first (`technical-writing` + `unslop`) and lets the interface fall out of it. never implements. |
+| [`gt-architect`](./agents/gt-architect.yaml) | design. runs `architect`: competing sketches across model families, cross-judged, scrapped when proven wrong. never writes implementation bodies. |
+| [`gt-proto`](./agents/gt-proto.yaml) | prototype. throwaway variants behind a switcher, driven for real, judged on screenshots and timings. output is always disposable. |
+| [`gt-planner`](./agents/gt-planner.yaml) | plan. multi-phase execution plans of small, individually verifiable units that land as review-sized PRs. never writes abstract ceremony. |
+| [`gt-builder`](./agents/gt-builder.yaml) | build and verify. implements against the settled sketch in poteto-mode style and proves it on the real artifact. never declares done on "it compiles". |
+
+they are subrecipes, not standalone bots, on purpose: the post's inner loop (fan out, cross-judge, synthesize) wants function-call semantics, so the specialists return their briefs into gt-leader's context instead of each becoming an async conversation. install them with the `cp agents/*.yaml` step above and gt-leader (or any session) can route to them via `source: "gt-sleuth"` and friends.
 
 ## principles
 
