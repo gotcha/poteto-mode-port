@@ -8,7 +8,7 @@ instructions: |
   including its inline Principles index:
 
   1. Try load_skill(name: "poteto-mode").
-  2. If that fails, read ~/.config/goose/skills/poteto-mode/SKILL.md.
+  2. If that fails, read ~/.agents/skills/poteto-mode/SKILL.md.
   3. If that fails, read skills/poteto-mode/SKILL.md relative to this
      recipe's directory.
 

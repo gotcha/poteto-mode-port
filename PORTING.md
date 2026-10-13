@@ -1,6 +1,6 @@
 # Porting guide: Cursor pstack -> goose
 
-Upstream: <https://github.com/cursor/plugins/tree/main/pstack> at commit `f5bdd68` (plugin version 0.15.2, synced 2026-09-11; previously `93b00b89ef425a9c1bac0d0b317dfc49c930ac99` / 0.14.8). Sync notes: two new principle leaves (`principle-attack-the-premise`, `principle-test-behavior-not-implementation`, 23 total, 47 skills total); upstream removed `how`'s critique mode and its references (`critic-prompt.md`, `critique-rubric.md`) plus the `how critics` role — dropped here too; upstream added `disable-model-invocation: true` to skill frontmatter, stripped here per the name+description-only convention.
+Upstream: <https://github.com/cursor/plugins/tree/main/pstack> at commit `dbf4981` (plugin version 0.15.23, synced 2026-10-13; previously `f5bdd68` / 0.15.2 and `93b00b89ef425a9c1bac0d0b317dfc49c930ac99` / 0.14.8). Sync notes for 0.15.2 → 0.15.23: new skill `in-your-own-words` (restates goal + problem before work); ketchup rewritten around short replies and real visuals; `/poteto-help` gains the new rows; `principle-fix-root-causes` gains a cheap-always-on-signal bullet; upstream dropped `mode:`/`reminder:` frontmatter (already stripped here) and the `/goal` command (goal-arming items removed; ticks now arm `/loop 1h`, carried here as scheduled `goose run --recipe` PORT-GAPs); `check-plan.mjs` now takes any backticked model in the live-lanes line and checks `/loop 1h` in program markers; swarm lanes run on the `swarm workers` role (`inherit-parent` default here); `poteto-agent` gained a catalog-miss fallback search, adapted to `~/.agents/skills/` and `~/.config/goose/skills/`.
 
 This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs/`, `assets/`) so future upstream diffs stay easy to apply, and adds goose-specific entry points (`recipes/`, `hints/`).
 
@@ -57,7 +57,7 @@ This repo keeps the upstream layout (`skills/`, `agents/`, `automations/`, `docs
 
 ## Syncing upstream
 
-First executed for 0.14.8 → 0.15.2 (commit `b3b4ebf`). The process:
+First executed for 0.14.8 → 0.15.2 (commit `b3b4ebf`); the 0.15.2 → 0.15.23 round ran the same steps in a worktree with diff3 markers (`<<<<<<< port` / `||||||| upstream-<pin>` / `>>>>>>> upstream-<new>`). The process:
 
 1. Sparse-fetch upstream and diff the pin: `git diff --name-status <pin> origin/main -- pstack/`.
 2. Classify each changed file: if our copy equals upstream at the old pin, overwrite verbatim (`git show origin/main:pstack/<f>`). Otherwise three-way merge with `git merge-file` (ours, base = upstream at old pin, theirs = upstream new). Files upstream deleted get deleted; check nothing references them.
