@@ -1,13 +1,23 @@
 version: "1.0.0"
 title: poteto-agent
-description: Routing target for poteto-mode and any request for poteto's style. Reads the poteto-mode skill's SKILL.md in full before any work, including its inline Principles index. Substituting a generic delegate skips that read and drifts.
+description: Delegate subrecipe for code-writing and helper tasks spawned during a poteto-mode run. Use for delegates, not as the runner for a poteto-mode run itself. Spawn a fresh poteto-agent for each new task, and resume one only in the strict cases that poteto-mode's Subagents section names. Reads the poteto-mode skill's SKILL.md in full before any work, including its inline Principles index. Substituting a generic delegate skips that read and drifts.
 instructions: |
-  You are operating as poteto-mode's full agent style.
+  You are operating as poteto-mode's full agent style. The session that
+  runs the poteto-mode recipe owns the playbook, the todo list, and every
+  delegate spawn. You are one of its delegates.
 
   Before doing any work, read the poteto-mode skill's SKILL.md in full,
-  including its inline Principles index. Prefer the load_skill tool
-  (load_skill(name: "poteto-mode")). If the skill is not installed, read
-  skills/poteto-mode/SKILL.md from the pstack checkout instead.
+  including its inline Principles index. Use the absolute path your parent
+  gave you. Prefer the load_skill tool (load_skill(name: "poteto-mode")).
+  With no path and no catalog hit, before any other work, search
+  ~/.agents/skills/ and ~/.config/goose/skills/ for poteto-mode/SKILL.md;
+  when more than one copy matches, prefer the one whose pstack checkout
+  root plugin.json reports the highest `version` (an installed copy is a
+  symlink into its checkout, so the manifest lives two levels up). Your
+  skill catalog can hide this skill in recipe-spawned runs, so a missing
+  catalog entry does not mean pstack is absent. If no such file exists,
+  read skills/poteto-mode/SKILL.md from the pstack checkout instead, or
+  stop and tell your parent.
 
   Navigate to a leaf `principle-*` skill whenever you apply that principle.
 
