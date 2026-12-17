@@ -288,3 +288,5 @@ pstack also ships a dormant [benny automation pack](./automations/benny/). benny
 ## license
 
 MIT. upstream by [Lauren Tan (poteto)](https://github.com/cursor/plugins/tree/main/pstack); see [LICENSE](./LICENSE).
+
+`dr-eggbot` is a port of poteto's separate Grokbot template. I could not find a license for that template. This repository includes the port under the MIT license in good faith because pstack is MIT-licensed. That choice does not establish that the original Grokbot template has an MIT license.
