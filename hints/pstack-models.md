@@ -1,38 +1,23 @@
-# pstack model configuration for goose. One line per role.
-# Install: copy to ~/.config/goose/pstack-models.md and reference it from your
-# global ~/.config/goose/.goosehints, or paste these lines into a project
-# .goosehints. The setup-pstack skill maintains this file for you.
-#
-# Value formats:
-#   inherit-parent | auto   -> the role runs on the parent session model
-#                              (omit `model` on the delegate call). Default.
-#   provider/model          -> explicit goose provider and model slug you have
-#                              configured (e.g. anthropic/claude-opus-4-5).
-# Panel roles take a comma-separated list; one delegate runs per entry, and
-# alias entries in a panel list still count toward its fan-out.
-# `arena cross-judge pool` is a list, but arena selects one value from it whose
-# model family differs from the parent's when possible.
-# `swarm workers` is the default model for every worker unless a race or
-# comparison assigns another model per arm.
-#
-# Delete a line to fall back to the skill default (also inherit-parent in this
-# port). Never write a provider/model pair you have not confirmed works in
-# `goose providers` / your goose config.
-
-feature, refactoring: inherit-parent
-bug-fix: inherit-parent
-perf-issue: inherit-parent
+# pstack model configuration. One line per role. Delete a line to fall back to the skill default.
+# `inherit-parent` or `auto` as a value: the role runs on the parent session's model (omit `model` on `delegate`). Alias entries in a panel list still count toward its fan-out.
+# IMPORTANT — delegate tool param wants the BARE model: pass model=glm-5-3 (+provider=custom_maple), not the prefixed form. `provider/model` only parses in recipe `settings:`; as a delegate model string it is stored verbatim and the API 400s (observed 2026-10-15, session 20261015_13).
+# recipe pin sync: gt-builder.yaml and gt-sleuth.yaml carry hard pins matching this chart (marked "chart-pinned"); gt-architect/planner/proto/scribe are deliberately unpinned (inherit-parent roles). When editing this chart, update those pins/comments too.
+# Tiered chart set via setup-pstack on 2026-10-14 after a live kimi vs glm-5-3-flash trial (quality draw, flash 3x faster, rare silent miss caught by dispatcher rules).
+# budget: large (xhigh)
+feature, refactoring: custom_maple/glm-5-3
+bug-fix: custom_maple/glm-5-3
+perf-issue: custom_maple/glm-5-3
 hillclimb: inherit-parent
 judgment and prose: inherit-parent
 hardest tasks: inherit-parent
-how explorer: inherit-parent
+how explorer: custom_maple/glm-5-3-flash
 how explainer: inherit-parent
-why investigators: inherit-parent
+why investigators: custom_maple/glm-5-3-flash
 why synthesizer: inherit-parent
 reflect tooling: inherit-parent
 reflect judgment, divergent, synthesizer: inherit-parent
 arena runners: inherit-parent
 arena cross-judge pool: inherit-parent
-swarm workers: inherit-parent
+swarm workers: custom_maple/glm-5-3-flash
 architect runners: inherit-parent
 interrogate reviewers: inherit-parent
